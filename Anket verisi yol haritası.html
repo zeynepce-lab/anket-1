@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anket verisi yol haritası</title>
+<meta name="claude:search" content="SPSS 27 ile anket çalışmasının aşama aşama anlatıldığı renkli bir ders sayfası: ölçek seçimi, madde havuzu, uzman görüşü ve kapsam geçerlik oranı hesaplayıcısı, etik kurul, pilot uygulama, veri toplama, veri temizleme, güvenilirlik, geçerlilik, betimsel istatistik, korelasyon ve regresyon. Her aşama infografikler, karar kuralları, SPSS menü yolları ve temsili çıktılarla anlatılır. Bir ders notu, analiz akış şeması ya da yol haritası gibi okunur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161d);--card:light-dark(#f3f5f8,#18212b);--ink:light-dark(#14202b,#eef2f6);--soft:light-dark(#4b5866,#a9b6c3);--line:light-dark(#dfe4ea,#2a3644);
+--c1:#2f6fed;--c2:#f27a1a;--c3:#0f9f8f;--c4:#7c5cf0;--c5:#d99a00;--c6:#e0457b;--c7:light-dark(#1f2a37,#334457);--c0:#8a5a2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em}h2{font-size:clamp(28px,4vw,42px);font-weight:700}h3{font-size:20px;font-weight:600;margin-top:1.4em}
+p{max-width:68ch}.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:.92em;background:var(--card);padding:1px 5px;border-radius:4px}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}
+.menu{display:inline-block;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 9px;font-size:14px;font-weight:500}
+.note{font-size:14px;color:var(--soft)}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.box{background:var(--card);border-radius:14px;padding:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--c7);color:#fff}.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:700;max-width:18ch}.hero p{color:#d5dde6;font-size:18px}
+.road{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:28px;counter-reset:s}
+.road a{color:#fff;text-decoration:none;border-radius:16px;padding:16px 14px 18px;display:flex;flex-direction:column;gap:6px;min-height:170px;position:relative;transition:transform .15s}
+.road a:hover,.road a:focus-visible{transform:translateY(-3px);outline:3px solid #fff;outline-offset:2px}
+.road b{font-size:34px;line-height:1;font-weight:700;opacity:.9}.road strong{font-size:18px;font-weight:600;line-height:1.2}.road span{font-size:14px;opacity:.95;line-height:1.35}
+.road a:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:4px;background:#ffffff55}
+.gate{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:#d5dde6}.gate i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#fff}
+</style>
+<header class="band hero"><div class="in">
+<h1>Bir anket çalışması: hazırlıktan rapora</h1>
+<p>Analizler bir sırayla yapılır. Bir aşamayı geçmeden bir sonrakine geçmeyiz: temizlenmemiş veriyle güvenilirlik, güvenilir olmayan ölçekle korelasyon hesaplamak anlamsızdır. Aşağıdaki yol, bir anket çalışmasında ölçeğin seçilmesinden raporun yazılmasına kadar <b>ne zaman neyi</b> yapacağınızı gösterir.</p>
+<nav class="road" aria-label="Analiz aşamaları">
+<a href="#hazirlik" style="background:var(--c0)"><b>0</b><strong>Veri toplamadan önce</strong><span>Ölçek, uzman, etik kurul, pilot</span></a>
+<a href="#toplama" style="background:var(--c1)"><b>1</b><strong>Veri toplandı</strong><span>Değişkenler doğru tanımlandı mı?</span></a>
+<a href="#temizlik" style="background:var(--c2)"><b>2</b><strong>Veri temizliği</strong><span>Eksik, hatalı, özensiz yanıt var mı?</span></a>
+<a href="#guvenilirlik" style="background:var(--c3)"><b>3</b><strong>Güvenilirlik</strong><span>Ölçek tutarlı ölçüyor mu?</span></a>
+<a href="#gecerlilik" style="background:var(--c4)"><b>4</b><strong>Geçerlilik</strong><span>Ölçmek istediğimizi mi ölçüyor?</span></a>
+<a href="#betimsel" style="background:var(--c5)"><b>5</b><strong>Betimsel analiz</strong><span>Örneklem ve puanlar nasıl?</span></a>
+<a href="#iliski" style="background:var(--c6)"><b>6</b><strong>İlişkisel analiz</strong><span>Değişkenler nasıl ilişkili?</span></a>
+<a href="#rapor" style="background:#0b0f14"><b>7</b><strong>Raporlama</strong><span>Hangi sırayla yazılır?</span></a>
+</nav>
+<div class="gate"><span><i></i>Her kutu bir kapıdır: soru “evet” ise bir sonrakine geçin.</span><span>Örnek boyunca <b>kafe müşteri anketi</b> kullanılır.</span></div>
+</div></header>
+
+<style>
+.ex{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.ex div{border-radius:12px;background:color-mix(in srgb,var(--k) 15%,var(--bg));padding:14px 16px}.ex b{color:var(--k)}.ex b{display:block;font-size:18px}
+</style>
+<section class="band"><div class="in">
+<h2>Örnek çalışma: kafe müşteri anketi</h2>
+<p>Bir kafede 412 müşteriye 5'li Likert ölçeğiyle (1 = Kesinlikle katılmıyorum … 5 = Kesinlikle katılıyorum) üç yapı soruldu. Araştırma sorusu: <b>Hizmet kalitesi ve memnuniyet, tekrar ziyaret niyetini açıklıyor mu?</b></p>
+<div class="ex">
+<div style="--k:var(--c1)"><b>Hizmet Kalitesi (HK)</b>4 madde: HK1–HK4. HK3 ters maddedir: “Siparişim çoğu zaman geç geliyor.”</div>
+<div style="--k:var(--c3)"><b>Memnuniyet (MM)</b>3 madde: MM1–MM3. Örnek: “Bu kafeden genel olarak memnunum.”</div>
+<div style="--k:var(--c6)"><b>Tekrar Ziyaret Niyeti (TZ)</b>3 madde: TZ1–TZ3. Örnek: “Bu kafeye yeniden gelirim.”</div>
+<div style="--k:var(--c5)"><b>Demografik ve kontrol</b>cinsiyet, yaş grubu, ziyaret sıklığı ve bir dikkat maddesi: “Bu soruya 2 işaretleyin.”</div>
+</div>
+<p class="note">Sayfadaki çıktı değerleri anlatım için oluşturulmuş temsili örneklerdir.</p>
+</div></section>
+
+<style>
+.sec{color:#fff}.sec h2{margin:0}.sec p{margin:.4em 0 0;color:#ffffffe6;font-size:18px}.sec small{display:block;font-size:15px;opacity:.85;margin-bottom:6px}
+.form{background:var(--card);border-radius:16px;padding:18px;display:grid;gap:10px}.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border-radius:10px;padding:10px 14px}
+.q em{font-style:normal;font-size:13px;font-weight:600;border-radius:20px;padding:3px 10px;color:#fff;white-space:nowrap}
+.dots{display:flex;gap:6px}.dots i{width:20px;height:20px;border-radius:50%;border:2px solid var(--soft)}.dots i.on{background:var(--ink);border-color:var(--ink)}
+</style>
+<style>
+.tl{display:grid;gap:10px;margin:14px 0 4px}.tl div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center}.tl strong{font-size:15px;line-height:1.25}
+.tl i{display:block;height:32px;border-radius:8px;background:var(--c0);color:#fff;font-style:normal;font-size:13px;font-weight:600;padding:6px 10px;white-space:nowrap;position:relative}
+@media(max-width:600px){.tl div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.three{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.three>div{border-radius:14px;padding:16px;background:color-mix(in srgb,var(--c0) 11%,var(--bg))}.three>div>b{display:block;font-size:18px;color:var(--c0)}
+.three em{display:inline-block;font-style:normal;font-size:13px;font-weight:600;background:var(--c0);color:#fff;border-radius:20px;padding:2px 10px;margin:4px 0 6px}
+.pair{display:grid;gap:10px}.pair>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border-radius:10px;padding:10px 12px}
+.pair>div>span{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;color:#fff}.pair .note{display:block}.k{background:#c2413a}.y{background:var(--c3)}
+.calc{background:color-mix(in srgb,var(--c0) 11%,var(--bg));border-radius:14px;padding:18px;display:grid;gap:12px}.calc label{display:grid;gap:4px;font-size:15px;font-weight:500}
+.calc input{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}.calc input:focus-visible{outline:3px solid var(--c0);outline-offset:1px}
+.res{font-size:28px;font-weight:700;color:var(--c0)}#kgoMsg{font-weight:600}
+.eth{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));padding:0;list-style:none}.eth li{background:var(--card);border-radius:12px;padding:14px}.eth b{display:block;font-size:16px}
+</style>
+<section id="hazirlik">
+<div class="band sec" style="background:var(--c0)"><div class="in"><small>Aşama 0</small><h2>Veri toplanmadan önce: hazırlık süreci</h2><p>Analizlerin kalitesi, veri toplanmadan önce verilen kararlarla belirlenir. Ölçek seçilir, gerekiyorsa maddeler yazılır, uzmanlara sunulur, etik kurul onayı alınır ve küçük bir grupta denenir. Ancak bundan sonra asıl veri toplanır.</p></div></div>
+<div class="band"><div class="in">
+<h3 style="margin-top:0">Hazırlık ne kadar sürer?</h3>
+<p>Hazır bir Türkçe ölçekle çalışmada hazırlık genellikle 2–4 ay, yeni ölçek geliştirmede 6 ay ya da daha uzun sürer. En uzun bekleme çoğu zaman etik kurul aşamasındadır, çünkü kurullar ayda bir ya da iki kez toplanır.</p>
+<div class="tl" id="tl"></div>
+<p class="note">Süreler yaklaşıktır; kuruma, ölçek türüne ve uzmanlara ulaşma hızına göre değişir. Ölçek geliştirmede madde havuzu ve uzman aşamaları uzar.</p>
+
+<h3>Adım 1 · Araştırma sorusu ve kavramsal model</h3>
+<p>Önce neyi ölçeceğinize karar verin. Literatür taranır, yapılar tanımlanır (örneğin “hizmet kalitesi nedir, hangi boyutları vardır?”) ve hipotezler yazılır: <i>H₁: Hizmet kalitesi tekrar ziyaret niyetini olumlu yönde etkiler.</i> Her yapı için bir ölçek gerekir.</p>
+
+<h3>Adım 2 · Ölçek kararı: hazır mı, uyarlama mı, yeni mi?</h3>
+<div class="three">
+<div><b>Hazır Türkçe ölçek</b><em>En kısa yol</em>
+<ul><li>Türkçe geçerlik ve güvenirlik çalışması yapılmış olmalıdır; kaynağını yöntem bölümünde gösterin.</li><li>Ölçeği geliştiren ya da uyarlayan yazardan <b>yazılı kullanım izni</b> alın.</li><li>Maddeleri değiştirmeyin. Yapıyı kendi örnekleminizde DFA ile doğrulayın.</li></ul></div>
+<div><b>Yabancı ölçeği uyarlama</b><em>Orta yol</em>
+<ul><li>Orijinal yazardan uyarlama izni alın.</li><li><b>Çeviri–geri çeviri:</b> en az iki çevirmen Türkçeye çevirir, başka bir çevirmen Türkçe formu kaynak dile geri çevirir, iki form karşılaştırılır (Brislin, 1970).</li><li>Dil eşdeğerliği için iki dilli bir gruba iki form da uygulanabilir. Ardından uzman görüşü, pilot ve DFA gelir (Beaton vd., 2000).</li></ul></div>
+<div><b>Yeni ölçek geliştirme</b><em>En uzun yol</em>
+<ul><li>Yapıyı ölçen uygun bir ölçek yoksa bu yol seçilir.</li><li>Madde havuzu, uzman görüşü, pilot, AFA ve farklı bir örneklemde DFA gerektirir (DeVellis ve Thorpe, 2022).</li><li>Tek başına bir araştırma konusudur; tez ya da makalede ayrı bir çalışma olarak raporlanır.</li></ul></div>
+</div>
+
+<h3>Adım 3 · Madde havuzu (ölçek geliştirmede)</h3>
+<div class="grid" style="align-items:start">
+<div>
+<p>Madde havuzu, ölçeğe girmesi düşünülen tüm aday maddelerin listesidir. Maddeler literatürden, mevcut ölçeklerden ve hedef kitleyle yapılan görüşmelerden derlenir. Elemeler sonrasında yeterli madde kalması için havuz, nihai ölçekte olması beklenen madde sayısının <b>en az 3–4 katı</b> olmalıdır (DeVellis ve Thorpe, 2022). Örneğin 8 maddelik bir ölçek için 24–32 aday madde yazılır.</p>
+<p><b>Madde yazım kuralları:</b> her madde tek bir yargı içermeli, kısa ve hedef kitlenin dilinde olmalı, yönlendirici olmamalıdır. Çift olumsuz ifadelerden kaçının. Ters maddeler dikkatli ve az sayıda kullanılmalıdır.</p>
+</div>
+<div class="pair">
+<div><span class="k">Kötü</span><p style="margin:0">“Personel güler yüzlü ve hızlıdır.” <span class="note">İki yargı birden: biri doğru, diğeri yanlışsa katılımcı ne işaretleyecek?</span></p></div>
+<div><span class="y">İyi</span><p style="margin:0">“Personel güler yüzlüdür.” ve “Siparişler hızlı hazırlanır.” <span class="note">İki ayrı madde.</span></p></div>
+<div><span class="k">Kötü</span><p style="margin:0">“Bu kafenin kötü olmadığını düşünmüyorum.” <span class="note">Çift olumsuz.</span></p></div>
+<div><span class="k">Kötü</span><p style="margin:0">“Herkes gibi siz de kahvemizi beğeniyor musunuz?” <span class="note">Yönlendirici.</span></p></div>
+</div>
+</div>
+
+<h3>Adım 4 · Uzman görüşü ve kapsam geçerliliği</h3>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start">
+<div>
+<p>Maddeler, alanında uzman kişilere (konu uzmanı, ölçme–değerlendirme uzmanı, dil uzmanı) bir form ile gönderilir. Her uzman her madde için şu seçeneklerden birini işaretler: <b>Gerekli</b> / <b>Yararlı ama yetersiz</b> / <b>Gereksiz</b>. Yaygın uygulamada 5–10 uzman yeterli görülür; Lawshe yöntemi 5 ile 40 uzman arası için tanımlıdır.</p>
+<p><b>Kapsam geçerlik oranı:</b> KGO = (N<sub>g</sub> − N/2) / (N/2). Burada N<sub>g</sub> “gerekli” diyen uzman, N toplam uzman sayısıdır. KGO, uzman sayısına göre belirlenen ölçüt değerden düşük olan madde ölçekten çıkarılır ya da yeniden yazılır. Kalan maddelerin KGO ortalaması <b>kapsam geçerlik indeksidir</b> (KGİ) (Lawshe, 1975).</p>
+<p class="note">Ölçüt değerler: 5–7 uzman ,99; 8 uzman ,75; 9 uzman ,78; 10 uzman ,62; 12 uzman ,56; 15 uzman ,49; 20 uzman ,42; 30 uzman ,33; 40 uzman ,29 (Lawshe, 1975; Veneziano ve Hooper, 1997).</p>
+</div>
+<div class="calc">
+<b style="font-size:18px">KGO hesaplayıcı</b>
+<label for="kgoN">Toplam uzman sayısı (N)<input id="kgoN" type="number" min="5" max="40" value="10" inputmode="numeric"></label>
+<label for="kgoG">“Gerekli” diyen uzman sayısı<input id="kgoG" type="number" min="0" max="40" value="8" inputmode="numeric"></label>
+<div><span class="res" id="kgoV"></span> <span class="note" id="kgoC"></span></div>
+<div id="kgoMsg"></div>
+</div>
+</div>
+
+<h3>Adım 5 · Etik kurul onayı ve izinler</h3>
+<p>Etik kurul onayı <b>veri toplanmadan önce</b> alınır; toplanmış veriye sonradan onay verilmez. TR Dizin, 2020'den itibaren anket ve görüşmeyle veri toplanan çalışmalarda etik kurul izninin makalede belirtilmesini istemektedir. Başvuru dosyası genellikle şunları içerir:</p>
+<ul class="eth">
+<li><b>Başvuru formu ve araştırma özeti</b>Amaç, yöntem, örneklem, veri toplama süreci ve tarihleri.</li>
+<li><b>Veri toplama aracı</b>Anketin son hâli: tüm ölçekler ve demografik sorular.</li>
+<li><b>Ölçek izinleri</b>Kullanılan her ölçek için yazardan alınan izin yazışması.</li>
+<li><b>Bilgilendirilmiş onam formu</b>Katılımın gönüllü olduğu, istenildiği an bırakılabileceği, yanıtların gizli tutulacağı ve yalnızca bilimsel amaçla kullanılacağı.</li>
+<li><b>Kurum izni</b>Veri bir kurumda (işletme, okul, hastane) toplanacaksa o kurumun yazılı izni.</li>
+<li><b>Kişisel verilerin korunması</b>6698 sayılı KVKK'ye uygun aydınlatma metni. Ad, telefon gibi tanımlayıcı bilgi gerekmedikçe toplanmaz; veri güvenli biçimde saklanır.</li>
+</ul>
+<p class="note">18 yaş altı katılımcılar için ayrıca veli onayı gerekir. Çevrim içi ankette onam metni ilk sayfada yer alır ve “Katılmayı kabul ediyorum” seçilmeden anket açılmaz.</p>
+
+<h3>Adım 6 · Örneklem büyüklüğü ve pilot uygulama</h3>
+<div class="grid" style="align-items:start">
+<div class="box"><b>Örneklem büyüklüğü</b><br>Faktör analizi için madde sayısının en az 5–10 katı; 300 kişi iyi, 500 kişi çok iyi kabul edilir (Comrey ve Lee, 1992). Regresyon ve korelasyon için gerekli örneklem G*Power ile güç analiziyle hesaplanır (Faul vd., 2007).</div>
+<div class="box"><b>Pilot uygulama</b><br>Anket, hedef kitleye benzeyen 30–50 kişilik küçük bir gruba uygulanır. Maddelerin anlaşılırlığı, doldurma süresi ve ön güvenilirlik (α) kontrol edilir. Pilot verisi asıl veriye katılmaz.</div>
+<div class="box"><b>Asıl uygulama</b><br>Tüm onaylar ve düzeltmeler tamamlanınca veri toplanır. Veri toplama yöntemi (yüz yüze, çevrim içi), tarih aralığı ve ulaşılan kişi sayısı not edilir. Bundan sonrası Aşama 1'dir.</div>
+</div>
+</div></div>
+</section>
+
+<section id="toplama">
+<div class="band sec" style="background:var(--c1)"><div class="in"><small>Aşama 1</small><h2>Veri toplandı: önce SPSS'e doğru aktarın</h2><p>Her satır bir katılımcı, her sütun bir anket sorusudur. Analizler, değişkenlerin doğru tanımlanmasına dayanır.</p></div></div>
+<div class="band"><div class="in grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start">
+<div class="form" aria-label="Anketin anatomisi">
+<div class="q"><span>Cinsiyetiniz: Kadın / Erkek</span><em style="background:var(--c1)">Nominal</em></div>
+<div class="q"><span>Yaş grubunuz: 18–24 / 25–34 / 35+</span><em style="background:var(--c1)">Ordinal</em></div>
+<div class="q"><span>HK1 Personel güler yüzlüdür. <span class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></span></span><em style="background:var(--c3)">Likert → Scale</em></div>
+<div class="q"><span>HK3 Siparişim çoğu zaman geç geliyor. <span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></span><em style="background:var(--c2)">Ters madde</em></div>
+<div class="q"><span>Bu soruya 2 işaretleyin. <span class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></span></span><em style="background:var(--c6)">Dikkat maddesi</em></div>
+</div>
+<div>
+<h3 style="margin-top:0">Kontrol listesi</h3>
+<ul>
+<li><b>Aktarım:</b> <span class="menu">File › Import Data › Excel</span>. İlk satır değişken adları olmalıdır.</li>
+<li><b>Variable View:</b> her değişkene kısa ad (HK1, MM2), açık etiket (<i>Label</i>) ve değer etiketleri (<i>Values</i>: 1 = Kesinlikle katılmıyorum …) verin.</li>
+<li><b>Measure:</b> cinsiyet <i>Nominal</i>, yaş grubu <i>Ordinal</i>. Likert maddeleri ve ölçek puanları, analizlerde ortalama alınacağı için <i>Scale</i> olarak tanımlanır.</li>
+<li><b>Kayıp değer kodu:</b> boş bırakılan yanıtlar boş hücre kalmalı ya da 99 gibi bir kodla <i>Missing</i> sütununda tanımlanmalıdır. Aksi halde 99, gerçek bir puan gibi ortalamaya girer.</li>
+<li><b>Ters ve dikkat maddelerini</b> şimdiden not edin. İkisi de bir sonraki aşamada işlenecek.</li>
+</ul>
+</div>
+</div></div>
+</section>
+
+<style>
+.funnel{display:grid;gap:8px;margin:12px 0 6px}.funnel div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.funnel span{display:block;height:34px;border-radius:8px;background:var(--c2);color:#fff;font-weight:600;padding:5px 12px;white-space:nowrap;overflow:visible}
+.funnel small{font-size:14px;color:var(--soft)}
+.steps{counter-reset:k;display:grid;gap:12px;padding:0;list-style:none}.steps li{counter-increment:k;background:var(--card);border-radius:12px;padding:14px 16px 14px 58px;position:relative}
+.steps li::before{content:counter(k);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--step,var(--c2));color:#fff;font-weight:700;display:grid;place-items:center}
+.steps b{display:block;font-size:17px}
+</style>
+<section id="temizlik">
+<div class="band sec" style="background:var(--c2)"><div class="in"><small>Aşama 2</small><h2>Veri temizliği: analize yalnızca güvenilir yanıtlar girsin</h2><p>Temizlik hem hatalı kayıtları hem de özensiz doldurulmuş anketleri ayıklar. Her çıkarma işlemini nedeniyle birlikte not edin; yöntem bölümünde raporlayacaksınız.</p></div></div>
+<div class="band"><div class="in grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start">
+<div>
+<h3 style="margin-top:0">412 anketten 380 analize kaldı</h3>
+<div class="funnel" id="funnel"></div>
+<p class="note">Temsili örnek. Kalan örneklem, ölçek madde sayısının en az 5–10 katı olmalıdır (Hair vd., 2019).</p>
+</div>
+<ol class="steps">
+<li><b>Aralık dışı değer</b><span class="menu">Analyze › Descriptive Statistics › Frequencies</span> ile her maddenin min–maks değerine bakın. 5'li ölçekte 6 ya da 55 bir veri giriş hatasıdır: orijinal ankete bakıp düzeltin.</li>
+<li><b>Kayıp veri</b>Bir katılımcının yanıtlarının yaklaşık %20'sinden fazlası boşsa o katılımcıyı çıkarın. Rastgele, az sayıda boşluk (madde başına %5'in altı) analizi bozmaz (Tabachnick ve Fidell, 2013).</li>
+<li><b>Dikkat maddesi</b>“Bu soruya 2 işaretleyin” maddesine farklı yanıt verenler anketi okumadan doldurmuştur. <span class="menu">Data › Select Cases</span> ile ayıklayın.</li>
+<li><b>Düz çizgi yanıtlar</b>Tüm maddelere aynı rakamı veren katılımcı. <code>COMPUTE sapma = SD(HK1 TO TZ3).</code> ile hesaplayın; sapma = 0 olanlar şüphelidir. Ters madde varken herkesin aynı yanıtı vermesi zaten tutarsızdır.</li>
+<li><b>Ters maddeyi çevirin</b><span class="menu">Transform › Recode into Different Variables</span>: HK3 → HK3_t, 1→5, 2→4, 3→3, 4→2, 5→1. Bu adım güvenilirlikten <b>önce</b> yapılmalıdır.</li>
+<li><b>Uç değerler</b>Tek değişkende standart z puanı |z| > 3,29; çok değişkenli olarak Mahalanobis uzaklığı (<span class="menu">Regression › Save › Mahalanobis</span>, ki-kare tablosunda p &lt; ,001) kullanılır (Tabachnick ve Fidell, 2013).</li>
+<li><b>Ölçek puanı ve normallik</b><code>COMPUTE HK = MEAN(HK1, HK2, HK3_t, HK4).</code> Sonra Explore ile çarpıklık ve basıklığa bakın: −1,5 ile +1,5 arası normal dağılıma yakın kabul edilir (Tabachnick ve Fidell, 2013).</li>
+</ol>
+</div></div>
+</section>
+
+<style>
+.gauge{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:14px 0 4px;position:relative}.gauge div{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;text-align:center;line-height:1.1;padding:0 4px}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--soft)}.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}.pin{position:relative;height:36px}.pin span{position:absolute;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.pin span::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+tr.bad td{background:color-mix(in srgb,var(--c2) 18%,transparent);font-weight:600}
+</style>
+<section id="guvenilirlik">
+<div class="band sec" style="background:var(--c3)"><div class="in"><small>Aşama 3</small><h2>Güvenilirlik: ölçek tutarlı ölçüyor mu?</h2><p>Güvenilir bir ölçek, aynı şeyi ölçen maddelerin birbirine benzer yanıtlar almasıdır. Ölçek her alt boyut için ayrı ayrı sınanır: HK, MM ve TZ'ye ayrı α hesaplanır, tüm ankete tek α hesaplanmaz.</p></div></div>
+<div class="band"><div class="in">
+<h3 style="margin-top:0">Cronbach alfa (α) nasıl okunur?</h3>
+<div class="pin" aria-hidden="true"><span style="left:76.7%">Örnek HK: α = ,86</span></div>
+<div class="gauge" role="img" aria-label="Cronbach alfa yorum aralıkları">
+<div style="flex:2;background:#c2413a">&lt; ,60<br>kabul edilemez</div>
+<div style="flex:1;background:var(--c2)">,60–,70<br>sınırda</div>
+<div style="flex:1;background:var(--c5)">,70–,80<br>kabul edilebilir</div>
+<div style="flex:1;background:var(--c3)">,80–,90<br>iyi</div>
+<div style="flex:1;background:#0a6b61">&gt; ,90<br>çok yüksek</div>
+</div>
+<div class="ticks"><span style="left:0">,40</span><span style="left:33.33%">,60</span><span style="left:50%">,70</span><span style="left:66.67%">,80</span><span style="left:83.33%">,90</span><span style="left:100%">1</span></div>
+<p class="note">Yaygın eşik ,70'tir (Nunnally, 1978). Yeni geliştirilen, keşfedici ölçeklerde ,60 kabul edilebilir (Hair vd., 2019). ,95'in üzeri, maddelerin aynı şeyi tekrar sorduğunu gösterebilir.</p>
+
+<div class="grid" style="margin-top:18px;align-items:start">
+<div>
+<h3>SPSS adımları</h3>
+<ol>
+<li><span class="menu">Analyze › Scale › Reliability Analysis</span></li>
+<li><i>Items</i>: bir alt boyutun maddeleri (ters maddenin çevrilmiş hâli: HK3_t).</li>
+<li><i>Model</i>: <b>Alpha</b>. SPSS 27 aynı menüde <b>Omega</b> (McDonald ω) da sunar; maddelerin faktör yükleri farklıysa ω daha doğru bir tahmindir.</li>
+<li><i>Statistics</i>: <b>Scale if item deleted</b> ve <b>Item</b> işaretleyin.</li>
+</ol>
+<h3>İki tabloya bakın</h3>
+<ul>
+<li><b>Reliability Statistics:</b> α değeri.</li>
+<li><b>Item-Total Statistics:</b> <i>Corrected Item-Total Correlation</i> en az ,30 olmalıdır. <i>Cronbach's Alpha if Item Deleted</i> sütunu, madde çıkarılırsa α'nın ne olacağını gösterir.</li>
+</ul>
+</div>
+<div>
+<h3>Örnek: ters madde çevrilmezse</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Madde</th><th>Madde–toplam r</th><th>Madde silinirse α</th></tr></thead>
+<tbody>
+<tr><td>HK1</td><td>,61</td><td>,52</td></tr>
+<tr><td>HK2</td><td>,58</td><td>,55</td></tr>
+<tr class="bad"><td>HK3 (çevrilmemiş)</td><td>−,47</td><td>,84</td></tr>
+<tr><td>HK4</td><td>,55</td><td>,57</td></tr>
+</tbody></table></div>
+<p>Ölçeğin α'sı ,41 çıkar ve HK3'ün madde–toplam korelasyonu <b>negatiftir</b>. Bu, “kötü madde” değil, <b>çevrilmeyi unutulmuş ters madde</b> işaretidir. HK3_t ile yeniden çalıştırınca α = ,86 olur.</p>
+<p class="note">Temsili örnek. Bir maddeyi yalnızca α'yı yükseltmek için çıkarmayın: madde kapsam açısından önemliyse ölçekte kalır.</p>
+</div>
+</div>
+</div></div>
+</section>
+
+<style>
+.boards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.boards figure{margin:0;background:var(--card);border-radius:14px;padding:14px;text-align:center}.boards svg{width:100%;max-width:200px;height:auto}
+.boards figcaption b{display:block;font-size:17px}.boards figcaption{font-size:15px;color:var(--soft)}
+.vtype{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}.vtype>div{border-radius:14px;padding:16px;background:color-mix(in srgb,var(--c4) 10%,var(--bg))}.vtype b{font-size:18px;display:block;margin-bottom:4px;color:var(--c4)}.vtype .menu{margin:4px 0}
+.crit{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.crit span{background:var(--c4);color:#fff;border-radius:20px;padding:3px 12px;font-size:14px;font-weight:500}
+</style>
+<section id="gecerlilik">
+<div class="band sec" style="background:var(--c4)"><div class="in"><small>Aşama 4</small><h2>Geçerlilik: ölçmek istediğimizi mi ölçüyoruz?</h2><p>Güvenilirlik geçerliliğin ön koşuludur ama yeterli değildir. Bir terazi her seferinde 2 kilo fazla gösteriyorsa tutarlıdır, yani güvenilirdir; ama doğru değildir, yani geçerli değildir.</p></div></div>
+<div class="band"><div class="in">
+<div class="boards" id="boards"></div>
+
+<h3>Geçerlilik türleri ve karar kuralları</h3>
+<div class="vtype">
+<div><b>Kapsam geçerliliği</b>Maddeler yapının tamamını temsil ediyor mu? Veri toplanmadan önce uzman görüşüyle sağlanır; Lawshe (1975) kapsam geçerlilik oranı kullanılabilir. Hazır ve uyarlanmış ölçekte kaynak gösterilir.</div>
+<div><b>Açımlayıcı faktör analizi (AFA)</b><span class="menu">Analyze › Dimension Reduction › Factor</span>. Yeni geliştirilen ya da ilk kez uyarlanan ölçeklerde maddelerin hangi boyutlarda toplandığını gösterir.
+<div class="crit"><span>KMO ≥ ,60</span><span>Bartlett p &lt; ,05</span><span>Öz değer &gt; 1</span><span>Faktör yükü ≥ ,40</span><span>Açıklanan varyans ≥ %50</span></div></div>
+<div><b>Doğrulayıcı faktör analizi (DFA)</b>Literatürde yapısı bilinen bir ölçeğin bu örneklemde de aynı yapıyı verdiğini sınar. SPSS AMOS ya da R lavaan ile yapılır.
+<div class="crit"><span>CFI ≥ ,90 (iyi ≥ ,95)</span><span>RMSEA ≤ ,08</span><span>SRMR ≤ ,08</span></div></div>
+<div><b>Yakınsak geçerlilik</b>Aynı yapının maddeleri birbirine yeterince bağlı mı?
+<div class="crit"><span>AVE ≥ ,50</span><span>CR ≥ ,70</span><span>Standart yük ≥ ,50</span></div></div>
+<div><b>Ayırt edici geçerlilik</b>Farklı yapılar gerçekten farklı mı? HK ile MM aynı şeyi ölçüyorsa ikisini ayrı değişken olarak kullanamazsınız.
+<div class="crit"><span>√AVE &gt; yapılar arası r</span><span>HTMT &lt; ,85</span></div></div>
+<div><b>Ortak yöntem varyansı</b>Tüm veriler aynı ankette, aynı kişiden toplandığı için ilişkiler yapay olarak şişebilir. Harman tek faktör testinde, rotasyonsuz tek faktör varyansın %50'sinden azını açıklamalıdır.
+<div class="crit"><span>Tek faktör &lt; %50</span></div></div>
+</div>
+<p class="note">Kaynaklar: KMO, Kaiser (1974); uyum indeksleri, Hu ve Bentler (1999); AVE ve CR, Fornell ve Larcker (1981); HTMT, Henseler, Ringle ve Sarstedt (2015); ortak yöntem varyansı, Podsakoff vd. (2003). AFA ve DFA aynı örneklemde yapılmamalıdır; örneklem yeterince büyükse ikiye bölünür.</p>
+</div></div>
+</section>
+
+<style>
+.likert{display:flex;flex-wrap:wrap;border-radius:10px;overflow:hidden;margin:12px 0 4px}.likert div{flex:1 1 110px;padding:10px 8px;color:#fff;font-size:14px;line-height:1.25;text-align:center}.likert b{display:block;font-size:15px}
+.stat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:14px}.stat div{background:var(--card);border-radius:12px;padding:14px}.stat b{font-size:34px;font-weight:700;display:block;line-height:1.1;color:var(--c5)}
+</style>
+<section id="betimsel">
+<div class="band sec" style="background:var(--c5)"><div class="in"><small>Aşama 5</small><h2>Betimsel analiz: örneklemi ve puanları tanıtın</h2><p>İlişkilere geçmeden önce okuyucuya kimin yanıt verdiğini ve ölçek puanlarının nasıl dağıldığını gösterin.</p></div></div>
+<div class="band"><div class="in grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start">
+<div>
+<h3 style="margin-top:0">Ne raporlanır?</h3>
+<ul>
+<li><b>Demografik değişkenler:</b> <span class="menu">Analyze › Descriptive Statistics › Frequencies</span> ile sayı (n) ve yüzde (%).</li>
+<li><b>Ölçek puanları:</b> <span class="menu">Descriptives</span> ile ortalama, standart sapma, çarpıklık ve basıklık.</li>
+<li>Ölçek puanını <b>madde ortalaması</b> (MEAN) olarak hesaplarsanız puan yine 1–5 aralığında kalır ve yorumlanması kolaylaşır.</li>
+</ul>
+<div class="stat"><div><b>3,86</b>HK ortalaması (SS = 0,71)</div><div><b>3,94</b>MM ortalaması (SS = 0,78)</div><div><b>3,62</b>TZ ortalaması (SS = 0,92)</div></div>
+<p class="note">Temsili örnek.</p>
+</div>
+<div>
+<h3 style="margin-top:0">5'li Likert ortalaması nasıl yorumlanır?</h3>
+<p>Aralık genişliği = (5 − 1) / 5 = 0,80.</p>
+<div class="likert">
+<div style="background:#c2413a"><b>1,00–1,80</b>Çok düşük</div>
+<div style="background:var(--c2)"><b>1,81–2,60</b>Düşük</div>
+<div style="background:#9a8f80"><b>2,61–3,40</b>Orta</div>
+<div style="background:var(--c3)"><b>3,41–4,20</b>Yüksek</div>
+<div style="background:#0a6b61"><b>4,21–5,00</b>Çok yüksek</div>
+</div>
+<p>HK = 3,86 “yüksek” aralıktadır: müşteriler hizmet kalitesini genel olarak olumlu değerlendirmiştir.</p>
+</div>
+</div></div>
+</section>
+
+<style>
+.scat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.scat figure{margin:0;background:var(--card);border-radius:12px;padding:10px;text-align:center}.scat svg{width:100%;height:auto;display:block}
+.scat figcaption{font-size:14px;color:var(--soft)}.scat figcaption b{color:var(--ink);font-size:16px;display:block}
+.str{display:flex;border-radius:10px;overflow:hidden;margin:10px 0}.str div{flex:1;padding:9px 6px;text-align:center;font-size:14px;color:#fff;line-height:1.2}.str b{display:block}
+.corr td,.corr th{text-align:center}.corr td:first-child,.corr th:first-child{text-align:left}
+.reg{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start}.reg svg{width:100%;height:auto}
+.out{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.out div{background:color-mix(in srgb,var(--c6) 10%,var(--bg));border-radius:12px;padding:14px}.out b{color:var(--c6)}.out b{display:block;font-size:17px}
+</style>
+<section id="iliski">
+<div class="band sec" style="background:var(--c6)"><div class="in"><small>Aşama 6</small><h2>İlişkisel analizler: korelasyondan regresyona</h2><p>Ölçekler güvenilir ve geçerliyse artık değişkenler arasındaki ilişkiyi sorabiliriz. Korelasyon “birlikte değişiyorlar mı?” sorusunu, regresyon ise “biri diğerini ne kadar açıklıyor?” sorusunu yanıtlar.</p></div></div>
+<div class="band"><div class="in">
+<h3 style="margin-top:0">Korelasyon katsayısı (r): yön ve güç</h3>
+<p>r, −1 ile +1 arasında değişir. İşaret <b>yönü</b> (birlikte artma ya da biri artarken diğerinin azalması), mutlak değer <b>gücü</b> gösterir.</p>
+<div class="scat" id="scat"></div>
+<div class="str" role="img" aria-label="Korelasyonun gücü">
+<div style="background:#9a8f80"><b>|r| &lt; ,10</b>önemsiz</div>
+<div style="background:color-mix(in srgb,var(--c6) 55%,#9a8f80)"><b>,10–,29</b>zayıf</div>
+<div style="background:var(--c6)"><b>,30–,49</b>orta</div>
+<div style="background:#a01f52"><b>≥ ,50</b>güçlü</div>
+</div>
+<p class="note">Sınırlar: Cohen (1988).</p>
+
+<div class="grid" style="align-items:start;margin-top:10px">
+<div>
+<h3>Hangi katsayı?</h3>
+<ul>
+<li><b>Pearson r:</b> iki değişken sürekli (ölçek puanı), ilişki doğrusal ve dağılımlar normale yakın.</li>
+<li><b>Spearman ρ:</b> sıralı veri (tek bir Likert maddesi, yaş grubu), belirgin çarpıklık ya da uç değer varsa.</li>
+<li>SPSS: <span class="menu">Analyze › Correlate › Bivariate</span>, ardından <i>Pearson</i> ya da <i>Spearman</i>. Önce <span class="menu">Graphs › Chart Builder › Scatter</span> ile dağılım grafiğine bakın: r yalnızca doğrusal ilişkiyi ölçer.</li>
+</ul>
+<h3>Korelasyon nedensellik değildir</h3>
+<p>Dondurma satışları ile boğulma vakaları birlikte artar; ikisini de yaz sıcağı açıklar. Kesitsel bir ankette HK ile TZ arasındaki ilişki, birinin diğerine <b>neden olduğunu</b> göstermez.</p>
+</div>
+<div>
+<h3>Örnek korelasyon matrisi</h3>
+<div class="scroll"><table class="corr">
+<thead><tr><th></th><th>HK</th><th>MM</th><th>TZ</th></tr></thead>
+<tbody>
+<tr><td>HK Hizmet kalitesi</td><td>1</td><td></td><td></td></tr>
+<tr><td>MM Memnuniyet</td><td>,58**</td><td>1</td><td></td></tr>
+<tr><td>TZ Tekrar ziyaret</td><td>,44**</td><td>,61**</td><td>1</td></tr>
+</tbody></table></div>
+<p class="note">Temsili örnek, n = 380, ** p &lt; ,01.</p>
+<p>Üç ilişki de pozitif ve anlamlıdır. HK–MM ve MM–TZ arasındaki ilişkiler güçlü, HK–TZ arasındaki ilişki orta düzeydedir. İki yapı arasında r ,85'in üzerine çıkarsa bu, ayırt edici geçerlilik sorununa işaret eder (Aşama 4).</p>
+</div>
+</div>
+
+<h3>Regresyon: açıklama ve tahmin</h3>
+<div class="reg">
+<svg viewBox="0 0 440 250" role="img" aria-label="Çoklu regresyon modeli: hizmet kalitesi ve memnuniyet tekrar ziyaret niyetini açıklar">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<rect x="10" y="30" width="140" height="64" rx="14" fill="var(--c1)"/><text x="80" y="58" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">Hizmet kalitesi</text><text x="80" y="80" text-anchor="middle" fill="#fff" font-size="14">X₁ · bağımsız</text>
+<rect x="10" y="156" width="140" height="64" rx="14" fill="var(--c3)"/><text x="80" y="184" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">Memnuniyet</text><text x="80" y="206" text-anchor="middle" fill="#fff" font-size="14">X₂ · bağımsız</text>
+<rect x="285" y="92" width="145" height="66" rx="14" fill="var(--c6)"/><text x="357" y="120" text-anchor="middle" fill="#fff" font-size="16" font-weight="600">Tekrar ziyaret</text><text x="357" y="142" text-anchor="middle" fill="#fff" font-size="14">Y · bağımlı</text>
+<path d="M150 66L282 114" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ar)"/><path d="M150 188L282 138" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ar)"/>
+<text x="206" y="74" fill="var(--ink)" font-size="15" font-weight="600">β = ,13**</text><text x="206" y="196" fill="var(--ink)" font-size="15" font-weight="600">β = ,53***</text>
+<text x="357" y="186" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="600">R² = ,38</text>
+</svg>
+<div>
+<p><b>Basit regresyon</b> bir bağımsız değişken, <b>çoklu regresyon</b> birden fazla bağımsız değişken içerir:</p>
+<p style="font-size:18px;font-weight:600">TZ = b₀ + b₁·HK + b₂·MM + hata</p>
+<p>SPSS: <span class="menu">Analyze › Regression › Linear</span>. <i>Dependent</i> = TZ, <i>Independent(s)</i> = HK, MM. <i>Statistics</i> altında <b>Collinearity diagnostics</b> ve <b>Durbin-Watson</b>; <i>Plots</i> altında ZRESID–ZPRED dağılım grafiği ve <b>Normal probability plot</b> seçin.</p>
+<p>Örnekte memnuniyet, tekrar ziyaret niyetini hizmet kalitesinden çok daha güçlü açıklamaktadır. Korelasyonda orta düzeyde olan HK–TZ ilişkisi, MM modele girince küçülür; bu, HK'nin etkisinin büyük ölçüde memnuniyet üzerinden geçtiği bir <b>aracılık</b> ilişkisini düşündürür.</p>
+<p class="note">Temsili örnek. ** p &lt; ,01; *** p &lt; ,001.</p>
+</div>
+</div>
+
+<h3>Regresyon çıktısı dört tabloda okunur</h3>
+<div class="out">
+<div><b>Model Summary</b>R² = ,38: TZ'deki varyansın %38'i modelle açıklanır. Birden fazla değişkende <i>Adjusted R²</i> raporlanır. R² için ,02 küçük, ,13 orta, ,26 büyük etki (Cohen, 1988).</div>
+<div><b>ANOVA</b>F(2, 377) = 117,2; p &lt; ,001. Model bir bütün olarak anlamlıdır, yani TZ'yi ortalamadan daha iyi tahmin eder.</div>
+<div><b>Coefficients</b>B ham etkidir: MM 1 puan artınca TZ 0,63 puan artar. β standarttır ve değişkenleri karşılaştırmak için kullanılır. Her katsayı için t ve p okunur.</div>
+<div><b>Collinearity</b>VIF &lt; 5 (en geç &lt; 10) ve Tolerance &gt; ,10 olmalıdır. HK ile MM çok yüksek ilişkiliyse katsayılar kararsızlaşır.</div>
+</div>
+<h3>Regresyonun varsayımları</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Varsayım</th><th>Nasıl bakılır?</th><th>Ölçüt</th></tr></thead>
+<tbody>
+<tr><td>Doğrusallık</td><td>X–Y dağılım grafikleri</td><td>Eğrisel bir örüntü olmamalı</td></tr>
+<tr><td>Artıkların normalliği</td><td>Normal P-P grafiği, artık histogramı</td><td>Noktalar köşegen üzerinde</td></tr>
+<tr><td>Eşit varyans</td><td>ZRESID–ZPRED grafiği</td><td>Huni biçimi olmamalı, rastgele bulut</td></tr>
+<tr><td>Hataların bağımsızlığı</td><td>Durbin-Watson</td><td>1,5 ile 2,5 arası</td></tr>
+<tr><td>Çoklu doğrusallık yok</td><td>VIF, Tolerance</td><td>VIF &lt; 5 (en geç 10)</td></tr>
+<tr><td>Etkili gözlem yok</td><td>Cook's distance</td><td>Cook's D &lt; 1</td></tr>
+</tbody></table></div>
+<p class="note">Kaynaklar: Hair vd. (2019); Field (2018).</p>
+</div></div>
+</section>
+
+<style>
+.map td:first-child{font-weight:600}
+.order{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));padding:0;list-style:none;counter-reset:o}
+.order li{counter-increment:o;border-radius:12px;padding:14px;color:#fff;font-size:15px;line-height:1.35}.order li::before{content:counter(o);display:block;font-size:28px;font-weight:700;line-height:1}
+.order b{display:block;font-size:17px;margin:4px 0 2px}
+</style>
+<section id="rapor">
+<div class="band sec" style="background:#0b0f14"><div class="in"><small>Aşama 7</small><h2>Karar haritası ve raporlama</h2><p>Analiz seçimi, araştırma sorusunun biçiminden gelir. Aşağıdaki tablo, sorudan analize ve SPSS menüsüne giden yolu özetler.</p></div></div>
+<div class="band"><div class="in">
+<div class="scroll"><table class="stack map">
+<thead><tr><th>Araştırma sorusu</th><th>Analiz</th><th>SPSS yolu</th></tr></thead>
+<tbody>
+<tr><td>Ölçeğim tutarlı mı?</td><td>Cronbach α, McDonald ω</td><td>Analyze › Scale › Reliability Analysis</td></tr>
+<tr><td>Maddeler beklenen boyutlarda toplanıyor mu?</td><td>AFA (yeni ölçek) / DFA (bilinen ölçek)</td><td>Analyze › Dimension Reduction › Factor / AMOS</td></tr>
+<tr><td>Kadın ve erkeklerin memnuniyeti farklı mı?</td><td>Bağımsız örneklem t / Mann-Whitney U</td><td>Analyze › Compare Means › Independent-Samples T Test</td></tr>
+<tr><td>Ziyaret sıklığı gruplarının niyeti farklı mı?</td><td>Tek yönlü ANOVA / Kruskal-Wallis</td><td>Analyze › Compare Means › One-Way ANOVA</td></tr>
+<tr><td>Cinsiyet ile ziyaret sıklığı ilişkili mi?</td><td>Ki-kare bağımsızlık testi</td><td>Analyze › Descriptive Statistics › Crosstabs › Chi-square</td></tr>
+<tr><td>HK ile TZ birlikte değişiyor mu?</td><td>Pearson r / Spearman ρ</td><td>Analyze › Correlate › Bivariate</td></tr>
+<tr><td>HK ve MM, TZ'yi ne kadar açıklıyor?</td><td>Çoklu doğrusal regresyon</td><td>Analyze › Regression › Linear</td></tr>
+<tr><td>HK'nin TZ'ye etkisi MM üzerinden mi geçiyor?</td><td>Aracılık analizi (sonraki adım)</td><td>PROCESS makrosu, Model 4 (Hayes, 2022)</td></tr>
+</tbody></table></div>
+
+<h3>Makalede ve tezde yazım sırası</h3>
+<ol class="order">
+<li style="background:var(--c1)"><b>Örneklem ve veri toplama</b>Kaç kişi, hangi yöntemle, hangi tarihlerde?</li>
+<li style="background:var(--c2)"><b>Veri temizliği</b>Kaç anket, hangi gerekçeyle çıkarıldı; normallik sonucu.</li>
+<li style="background:var(--c3)"><b>Güvenilirlik</b>Her alt boyut için α (ve ω).</li>
+<li style="background:var(--c4)"><b>Geçerlilik</b>AFA/DFA, AVE, CR, HTMT, ortak yöntem varyansı.</li>
+<li style="background:var(--c5)"><b>Betimsel bulgular</b>Demografik tablo, ölçek ortalamaları ve SS.</li>
+<li style="background:var(--c6)"><b>İlişkisel bulgular</b>Korelasyon matrisi, ardından regresyon tablosu ve varsayımlar.</li>
+</ol>
+
+<h3>Sık yapılan hatalar</h3>
+<div class="grid">
+<div class="box"><b>Ters maddeyi çevirmeden α hesaplamak.</b> Negatif madde–toplam korelasyonu bunun işaretidir.</div>
+<div class="box"><b>Tüm ankete tek α hesaplamak.</b> Her alt boyut ayrı sınanır.</div>
+<div class="box"><b>α yüksek diye geçerliliği atlamak.</b> Tutarlı ölçmek, doğru şeyi ölçmek demek değildir.</div>
+<div class="box"><b>Korelasyonu “etki” diye yorumlamak.</b> Kesitsel ankette nedensellik iddiası kurulamaz; regresyonda da “açıklar” denir.</div>
+<div class="box"><b>Yalnızca p değerini raporlamak.</b> r, β ve R² etki büyüklüğüdür; mutlaka yorumlanmalıdır.</div>
+<div class="box"><b>Varsayımlara bakmadan regresyon yorumlamak.</b> VIF, Durbin-Watson ve artık grafikleri tabloyla birlikte raporlanır.</div>
+</div>
+</div></div>
+</section>
+
+<style>
+.refs{font-size:14px;color:var(--soft);columns:2 340px;column-gap:32px}.refs p{margin:0 0 8px;padding-left:1.5em;text-indent:-1.5em;break-inside:avoid}
+</style>
+<footer class="band" style="background:var(--card)"><div class="in">
+<h3 style="margin-top:0">Kaynaklar</h3>
+<div class="refs">
+<p>Beaton, D. E., Bombardier, C., Guillemin, F., &amp; Ferraz, M. B. (2000). Guidelines for the process of cross-cultural adaptation of self-report measures. <i>Spine, 25</i>(24), 3186–3191.</p>
+<p>Brislin, R. W. (1970). Back-translation for cross-cultural research. <i>Journal of Cross-Cultural Psychology, 1</i>(3), 185–216.</p>
+<p>Cohen, J. (1988). <i>Statistical power analysis for the behavioral sciences</i> (2nd ed.). Lawrence Erlbaum.</p>
+<p>Comrey, A. L., &amp; Lee, H. B. (1992). <i>A first course in factor analysis</i> (2nd ed.). Lawrence Erlbaum.</p>
+<p>DeVellis, R. F., &amp; Thorpe, C. T. (2022). <i>Scale development: Theory and applications</i> (5th ed.). Sage.</p>
+<p>Faul, F., Erdfelder, E., Lang, A.-G., &amp; Buchner, A. (2007). G*Power 3: A flexible statistical power analysis program for the social, behavioral, and biomedical sciences. <i>Behavior Research Methods, 39</i>(2), 175–191.</p>
+<p>Field, A. (2018). <i>Discovering statistics using IBM SPSS Statistics</i> (5th ed.). Sage.</p>
+<p>Fornell, C., &amp; Larcker, D. F. (1981). Evaluating structural equation models with unobservable variables and measurement error. <i>Journal of Marketing Research, 18</i>(1), 39–50.</p>
+<p>Hair, J. F., Black, W. C., Babin, B. J., &amp; Anderson, R. E. (2019). <i>Multivariate data analysis</i> (8th ed.). Cengage.</p>
+<p>Hayes, A. F. (2022). <i>Introduction to mediation, moderation, and conditional process analysis</i> (3rd ed.). Guilford Press.</p>
+<p>Henseler, J., Ringle, C. M., &amp; Sarstedt, M. (2015). A new criterion for assessing discriminant validity in variance-based structural equation modeling. <i>Journal of the Academy of Marketing Science, 43</i>(1), 115–135.</p>
+<p>Hu, L., &amp; Bentler, P. M. (1999). Cutoff criteria for fit indexes in covariance structure analysis. <i>Structural Equation Modeling, 6</i>(1), 1–55.</p>
+<p>Kaiser, H. F. (1974). An index of factorial simplicity. <i>Psychometrika, 39</i>(1), 31–36.</p>
+<p>Lawshe, C. H. (1975). A quantitative approach to content validity. <i>Personnel Psychology, 28</i>(4), 563–575.</p>
+<p>Nunnally, J. C. (1978). <i>Psychometric theory</i> (2nd ed.). McGraw-Hill.</p>
+<p>Podsakoff, P. M., MacKenzie, S. B., Lee, J.-Y., &amp; Podsakoff, N. P. (2003). Common method biases in behavioral research. <i>Journal of Applied Psychology, 88</i>(5), 879–903.</p>
+<p>Tabachnick, B. G., &amp; Fidell, L. S. (2013). <i>Using multivariate statistics</i> (6th ed.). Pearson.</p>
+<p>Veneziano, L., &amp; Hooper, J. (1997). A method for quantifying content validity of health-related questionnaires. <i>American Journal of Health Behavior, 21</i>(1), 67–70.</p>
+</div>
+</div></footer>
+
+<script>
+{
+
+const tl=[["Araştırma sorusu ve model",0,3,"2–3 hafta"],["Ölçek seçimi ve izinler",2,5,"2–3 hafta"],["Madde havuzu (geliştirmede)",3,7,"2–4 hafta"],["Uzman görüşü",6,9,"2–3 hafta"],["Etik kurul onayı",8,14,"3–6 hafta"],["Pilot uygulama ve düzeltme",14,16,"1–2 hafta"],["Asıl veri toplama",16,20,"2–4 hafta"]];
+document.getElementById('tl').innerHTML=tl.map(([t,a,b,d])=>`<div><strong>${t}</strong><span><i style="margin-left:${a/20*100}%;width:${Math.max(18,(b-a)/20*100)}%;min-width:max-content">${d}</i></span></div>`).join('');
+const crit={5:.99,6:.99,7:.99,8:.75,9:.78,10:.62,11:.59,12:.56,13:.54,14:.51,15:.49,20:.42,25:.37,30:.33,35:.31,40:.29};
+const kN=document.getElementById('kgoN'),kG=document.getElementById('kgoG');
+const kgo=()=>{const N=Math.round(+kN.value),G=Math.round(+kG.value),v=document.getElementById('kgoV'),c=document.getElementById('kgoC'),m=document.getElementById('kgoMsg');
+if(!(N>=5&&N<=40)||!(G>=0&&G<=N)){v.textContent='—';c.textContent='';m.textContent='N 5 ile 40 arasında olmalı ve “gerekli” sayısı N\'yi aşmamalıdır.';return}
+const r=(G-N/2)/(N/2);let k=5;for(const n of Object.keys(crit).map(Number))if(n<=N)k=n;const cv=crit[k];
+const f=x=>(x<0?'−':'')+Math.abs(x).toFixed(2).replace('0.',',');
+v.textContent='KGO = '+f(r);c.textContent='ölçüt değer '+f(cv)+(k!==N?' ('+k+' uzman satırı)':'');
+m.textContent=r>=cv?'Madde ölçekte kalabilir.':'Madde ölçüt değerin altında: çıkarılmalı ya da yeniden yazılmalıdır.';m.style.color=r>=cv?'var(--c3)':'#c2413a'};
+kN.addEventListener('input',kgo);kG.addEventListener('input',kgo);kgo();
+const fun=[["Toplanan anket",412,""],["Aralık dışı / giriş hatası düzeltildi",412,"0 çıkarıldı, 7 hücre düzeltildi"],["%20'den fazla boş",403,"−9"],["Dikkat maddesini yanlış yanıtlayan",389,"−14"],["Düz çizgi yanıt",383,"−6"],["Çok değişkenli uç değer",380,"−3"]];
+document.getElementById('funnel').innerHTML=fun.map(([t,n,d])=>`<div><small>${t}${d?' · '+d:''}</small><span style="width:${Math.max(40,n/412*100)}%">${n}</span></div>`).join('');
+
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const gauss=()=>{let u=rnd()||1e-9,v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const rs=[[-0.8,"güçlü negatif"],[-0.35,"orta negatif"],[0,"ilişki yok"],[0.35,"orta pozitif"],[0.6,"güçlü pozitif"],[0.9,"çok güçlü pozitif"]];
+document.getElementById('scat').innerHTML=rs.map(([r,l])=>{let d='';for(let i=0;i<45;i++){const x=gauss(),y=r*x+Math.sqrt(1-r*r)*gauss();const px=60+x*17,py=60-y*17;if(px>6&&px<114&&py>6&&py<114)d+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.8" fill="var(--c6)" fill-opacity=".8"/>`}
+return `<figure><svg viewBox="0 0 120 120" role="img" aria-label="r = ${r}"><rect x="2" y="2" width="116" height="116" rx="8" fill="var(--bg)"/>${d}</svg><figcaption><b>r = ${String(r).replace('.',',').replace('-','−')}</b>${l}</figcaption></figure>`}).join('');
+
+const board=(pts,col)=>{let s='';[52,40,28,16].forEach((rr,i)=>s+=`<circle cx="60" cy="60" r="${rr}" fill="${i%2?'var(--bg)':'var(--line)'}"/>`);s+=`<circle cx="60" cy="60" r="5" fill="var(--c4)"/>`;pts.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`);return `<svg viewBox="0 0 120 120">${s}</svg>`};
+const b=[[[[30,27],[38,31],[27,36],[36,22],[34,39]],'var(--c2)','Güvenilir, geçerli değil','Atışlar birbirine yakın ama hedefin dışında: tutarlı biçimde yanlış şeyi ölçüyor.'],
+[[[24,70],[80,22],[92,84],[44,38],[70,96]],'#c2413a','Ne güvenilir ne geçerli','Atışlar dağınık ve hedeften uzak: ölçüm hem tutarsız hem yanlış.'],
+[[[56,55],[66,59],[55,66],[64,67],[60,51]],'var(--c3)','Güvenilir ve geçerli','Atışlar hem birbirine hem merkeze yakın: hedeflenen ölçüm budur.']];
+document.getElementById('boards').innerHTML=b.map(([p,c,t,x])=>`<figure>${board(p,c)}<figcaption><b>${t}</b>${x}</figcaption></figure>`).join('');
+}
+</script>
+</body>
+</html>
